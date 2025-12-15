@@ -1,0 +1,40 @@
+# Local inputs (do not commit raw source files)
+/02-inputs/*
+!/02-inputs/.gitkeep
+!/02-inputs/README.md
+!/02-inputs/SAP downloads/
+!/02-inputs/SAP downloads/.gitkeep
+
+# Generated artifacts (do not commit tool outputs)
+/03-outputs/*
+!/03-outputs/README.md
+
+# Secrets / local env
+.env
+.env.*
+*.env
+/01-system/configs/apis/API-Keys.md
+/01-system/configs/apis/API-Keys.local.md
+/01-system/configs/apis/API-Keys.private.md
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*.tmp
+*.log
+.idea/
+.vscode/
+
+# Common language/package caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+node_modules/
+dist/
+build/

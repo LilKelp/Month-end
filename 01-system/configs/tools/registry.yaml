@@ -1,0 +1,48 @@
+# Tool Registry — Single Source of Truth
+# Each tool entry:
+# - name: unique-id
+#   category: llms|ops|stt|tts|vision|web|data|io|...
+#   args_schema: {}          # optional JSON Schema-style summary
+#   side_effects: []         # e.g., ["fs:03-outputs/<tool>/..."]
+#   timeout_s: 600
+tools:
+  - name: sap-login
+    category: ops
+    args_schema:
+      type: object
+      properties:
+        config:
+          type: string
+          description: Path to KEY=VALUE config file (avoid committing secrets).
+        entry:
+          type: string
+          description: SAP Logon entry name/description.
+        client:
+          type: string
+          description: SAP client (e.g., 800).
+        user:
+          type: string
+          description: SAP username.
+        password:
+          type: string
+          description: SAP password (avoid; prefer config/SSO).
+        timeout_s:
+          type: integer
+          description: Timeout seconds.
+        no_start_saplogon:
+          type: boolean
+          description: Do not start saplogon.exe automatically.
+        saplogon_path:
+          type: string
+          description: Override saplogon.exe path.
+        output_root:
+          type: string
+          description: Output root folder.
+        print_json:
+          type: boolean
+          description: Print JSON result to stdout.
+    side_effects:
+      - fs:03-outputs/sap-login/...
+      - ui:sap-gui
+      - net:sap
+    timeout_s: 600
