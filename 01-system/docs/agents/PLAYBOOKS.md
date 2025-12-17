@@ -43,3 +43,13 @@ Playbooks map short phrases/aliases to repeatable intents.
   3. Confirm file exists under `02-inputs/SAP downloads/<MonYY>/<AU|NZ>/ZAPAGING/`.
 - **Outputs**: `03-outputs/sap-export-zapaging/...` (run logs) and `02-inputs/SAP downloads/...` (raw exports, gitignored).
 - **Tools/Prompts**: `sap-login`, `sap-export-zapaging`
+
+### generate recon pack
+- **Intent**: Generate the final monthly reconciliation workbooks (AU/NZ) from the template pack + SAP exports.
+- **Inputs**: Month label `MonYY` (e.g. `Dec25`), fiscal `period` (Mar=1..Feb=12), as-of date (`YYYY-MM-DD`), optional countries (AU/NZ), overwrite yes/no.
+- **Steps**:
+  1. Export SAP reports into `02-inputs/SAP downloads/<MonYY>/...` using the export playbooks (`export fs10n`, `export zaraging`, `export zapaging`).
+  2. Run `balance-sheet-recon` to build the reconciliation pack into `03-outputs/`.
+  3. Confirm files exist under `03-outputs/balance-sheet-recon/<MonYY>/<AU|NZ>/`.
+- **Outputs**: `03-outputs/balance-sheet-recon/...` (final workbooks + run logs).
+- **Tools/Prompts**: `balance-sheet-recon`, `sap-export-fs10n`, `sap-export-zaraging`, `sap-export-zapaging`

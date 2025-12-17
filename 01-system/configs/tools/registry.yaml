@@ -217,3 +217,44 @@ tools:
       - ui:sap-gui
       - net:sap
     timeout_s: 1800
+  - name: balance-sheet-recon
+    category: ops
+    args_schema:
+      type: object
+      properties:
+        month:
+          type: string
+          description: Month label MonYY, e.g. Dec25.
+        period:
+          type: integer
+          description: Fiscal period (Mar=1 .. Feb=12).
+        as_of:
+          type: string
+          description: As-of date (YYYY-MM-DD) used for validation.
+        countries:
+          type: string
+          description: Comma/space separated list of countries (AU,NZ). Default both.
+        template_root:
+          type: string
+          description: Override template root folder.
+        download_root:
+          type: string
+          description: Override SAP downloads root folder.
+        output_root:
+          type: string
+          description: Tool output root folder.
+        overwrite:
+          type: boolean
+          description: Overwrite existing output files.
+        dry_run:
+          type: boolean
+          description: Validate inputs only; do not write files.
+        force:
+          type: boolean
+          description: Skip month/period validation.
+        print_json:
+          type: boolean
+          description: Print JSON result to stdout.
+    side_effects:
+      - fs:03-outputs/balance-sheet-recon/...
+    timeout_s: 600
