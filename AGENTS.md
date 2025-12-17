@@ -37,7 +37,7 @@
 │  │  ├─ prompts/{README.md, INDEX.md, examples/prompt-template.md, prompt-*.md, collections/...}
 │  │  └─ user/{README.md, INDEX.md, tools/...}  
 │  └─ tools/{ops/, llms/, _categories-README.md}
-├─ 02-inputs/{SAP downloads/, templates/balance-sheet-recon/{AU/, NZ/}}
+├─ 02-inputs/{SAP downloads/, SAP recordings/{FS10N/, ZARAGING/, ZAPAGING/}, templates/balance-sheet-recon/{AU/, NZ/}}
 └─ 03-outputs/{README.md, <tool>/}
 ```
 
