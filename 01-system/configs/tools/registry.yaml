@@ -46,3 +46,68 @@ tools:
       - ui:sap-gui
       - net:sap
     timeout_s: 600
+  - name: sap-export-fs10n
+    category: ops
+    args_schema:
+      type: object
+      properties:
+        month:
+          type: string
+          description: Month label MonYY, e.g. Dec25.
+        period:
+          type: integer
+          description: Fiscal period (Mar=1 .. Feb=12).
+        as_of:
+          type: string
+          description: As-of date (YYYY-MM-DD).
+        country:
+          type: string
+          description: AU or NZ (derives company code + default GL list).
+        company_code:
+          type: string
+          description: Override company code (default derived from country).
+        gl_accounts:
+          type: string
+          description: Comma/space separated GL list (default derived from country).
+        fiscal_year:
+          type: integer
+          description: Override fiscal year (default derived from as-of date).
+        download_dir:
+          type: string
+          description: Output folder for SAP export files.
+        file_ext:
+          type: string
+          description: Export file extension (xls or xlsx).
+        overwrite:
+          type: boolean
+          description: Overwrite existing export files.
+        row_offset:
+          type: integer
+          description: ALV row offset applied to period (default 0).
+        connection_index:
+          type: integer
+          description: SAP GUI connection index (default 0).
+        session_index:
+          type: integer
+          description: SAP GUI session index (default 0).
+        timeout_s:
+          type: number
+          description: Timeout seconds for UI waits.
+        dry_run:
+          type: boolean
+          description: Validate inputs only; do not call SAP.
+        force:
+          type: boolean
+          description: Skip period validation against as-of date.
+        output_root:
+          type: string
+          description: Tool output root folder.
+        print_json:
+          type: boolean
+          description: Print JSON result to stdout.
+    side_effects:
+      - fs:03-outputs/sap-export-fs10n/...
+      - fs:02-inputs/SAP downloads/...
+      - ui:sap-gui
+      - net:sap
+    timeout_s: 1800
