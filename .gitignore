@@ -4,6 +4,8 @@
 !/02-inputs/README.md
 !/02-inputs/SAP downloads/
 !/02-inputs/SAP downloads/.gitkeep
+/02-inputs/SAP downloads/*
+!/02-inputs/SAP downloads/.gitkeep
 
 # Generated artifacts (do not commit tool outputs)
 /03-outputs/*
