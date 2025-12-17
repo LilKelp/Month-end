@@ -24,3 +24,22 @@ Playbooks map short phrases/aliases to repeatable intents.
 - **Outputs**: `03-outputs/sap-export-fs10n/...` (run logs) and `02-inputs/SAP downloads/...` (raw exports, gitignored).
 - **Tools/Prompts**: `sap-login`, `sap-export-fs10n`
 
+### export zaraging
+- **Intent**: Export AR aging (ZARAGING) as-of a key date for AU/NZ.
+- **Inputs**: Month label `MonYY` (e.g. `Dec25`), as-of date (`YYYY-MM-DD`), country (AU/NZ), overwrite yes/no.
+- **Steps**:
+  1. Ensure SAP GUI is open and logged in (use `sap-login` if needed).
+  2. Run `sap-export-zaraging`.
+  3. Confirm file exists under `02-inputs/SAP downloads/<MonYY>/<AU|NZ>/ZARAGING/`.
+- **Outputs**: `03-outputs/sap-export-zaraging/...` (run logs) and `02-inputs/SAP downloads/...` (raw exports, gitignored).
+- **Tools/Prompts**: `sap-login`, `sap-export-zaraging`
+
+### export zapaging
+- **Intent**: Export AP aging (ZAPAGING) as-of a key date for AU/NZ.
+- **Inputs**: Month label `MonYY` (e.g. `Dec25`), as-of date (`YYYY-MM-DD`), country (AU/NZ), overwrite yes/no.
+- **Steps**:
+  1. Ensure SAP GUI is open and logged in (use `sap-login` if needed).
+  2. Run `sap-export-zapaging`.
+  3. Confirm file exists under `02-inputs/SAP downloads/<MonYY>/<AU|NZ>/ZAPAGING/`.
+- **Outputs**: `03-outputs/sap-export-zapaging/...` (run logs) and `02-inputs/SAP downloads/...` (raw exports, gitignored).
+- **Tools/Prompts**: `sap-login`, `sap-export-zapaging`

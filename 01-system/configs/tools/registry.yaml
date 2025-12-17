@@ -111,3 +111,109 @@ tools:
       - ui:sap-gui
       - net:sap
     timeout_s: 1800
+  - name: sap-export-zaraging
+    category: ops
+    args_schema:
+      type: object
+      properties:
+        month:
+          type: string
+          description: Month label MonYY, e.g. Dec25.
+        as_of:
+          type: string
+          description: As-of date (YYYY-MM-DD), converted to SAP DDMMYY key date.
+        country:
+          type: string
+          description: AU or NZ (derives company code).
+        company_code:
+          type: string
+          description: Override company code (default derived from country).
+        download_dir:
+          type: string
+          description: Output folder for SAP export files.
+        file_ext:
+          type: string
+          description: Export file extension (xls or xlsx).
+        overwrite:
+          type: boolean
+          description: Overwrite existing export file.
+        connection_index:
+          type: integer
+          description: SAP GUI connection index (default 0).
+        session_index:
+          type: integer
+          description: SAP GUI session index (default 0).
+        timeout_s:
+          type: number
+          description: Timeout seconds for UI waits.
+        dry_run:
+          type: boolean
+          description: Validate inputs only; do not call SAP.
+        force:
+          type: boolean
+          description: Skip month validation against as-of date.
+        output_root:
+          type: string
+          description: Tool output root folder.
+        print_json:
+          type: boolean
+          description: Print JSON result to stdout.
+    side_effects:
+      - fs:03-outputs/sap-export-zaraging/...
+      - fs:02-inputs/SAP downloads/...
+      - ui:sap-gui
+      - net:sap
+    timeout_s: 1800
+  - name: sap-export-zapaging
+    category: ops
+    args_schema:
+      type: object
+      properties:
+        month:
+          type: string
+          description: Month label MonYY, e.g. Dec25.
+        as_of:
+          type: string
+          description: As-of date (YYYY-MM-DD), converted to SAP DDMMYY key date.
+        country:
+          type: string
+          description: AU or NZ (derives company code).
+        company_code:
+          type: string
+          description: Override company code (default derived from country).
+        download_dir:
+          type: string
+          description: Output folder for SAP export files.
+        file_ext:
+          type: string
+          description: Export file extension (xls or xlsx).
+        overwrite:
+          type: boolean
+          description: Overwrite existing export file.
+        connection_index:
+          type: integer
+          description: SAP GUI connection index (default 0).
+        session_index:
+          type: integer
+          description: SAP GUI session index (default 0).
+        timeout_s:
+          type: number
+          description: Timeout seconds for UI waits.
+        dry_run:
+          type: boolean
+          description: Validate inputs only; do not call SAP.
+        force:
+          type: boolean
+          description: Skip month validation against as-of date.
+        output_root:
+          type: string
+          description: Tool output root folder.
+        print_json:
+          type: boolean
+          description: Print JSON result to stdout.
+    side_effects:
+      - fs:03-outputs/sap-export-zapaging/...
+      - fs:02-inputs/SAP downloads/...
+      - ui:sap-gui
+      - net:sap
+    timeout_s: 1800
